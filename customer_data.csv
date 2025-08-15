@@ -1,0 +1,31 @@
+customer_id,name,age,gender,city,state,income_level,preferred_category,join_date
+C001,John Smith,35,Male,New York,NY,High,Electronics,2023-01-15
+C002,Sarah Johnson,28,Female,Los Angeles,CA,Medium,Electronics,2023-02-20
+C003,Michael Brown,42,Male,Chicago,IL,High,Furniture,2023-03-10
+C004,Emily Davis,31,Female,Houston,TX,Medium,Electronics,2023-04-05
+C005,David Wilson,38,Male,Phoenix,AZ,High,Furniture,2023-05-12
+C006,Lisa Anderson,26,Female,Philadelphia,PA,Medium,Electronics,2023-06-18
+C007,Robert Taylor,45,Male,San Antonio,TX,Low,Furniture,2023-07-22
+C008,Jennifer Martinez,33,Female,San Diego,CA,High,Electronics,2023-08-30
+C009,Christopher Garcia,29,Male,Dallas,TX,Medium,Furniture,2023-09-14
+C010,Amanda Rodriguez,36,Female,San Jose,CA,High,Electronics,2023-10-08
+C011,James Lopez,41,Male,Austin,TX,Medium,Furniture,2023-11-25
+C012,Jessica White,27,Female,Jacksonville,FL,Low,Electronics,2023-12-03
+C013,Daniel Lee,34,Male,Fort Worth,TX,High,Furniture,2024-01-07
+C014,Ashley Thompson,30,Female,Columbus,OH,Medium,Electronics,2024-01-12
+C015,Matthew Harris,39,Male,Charlotte,NC,High,Furniture,2024-01-18
+C016,Nicole Clark,25,Female,San Francisco,CA,High,Electronics,2024-01-22
+C017,Andrew Lewis,43,Male,Indianapolis,IN,Medium,Furniture,2024-01-25
+C018,Samantha Walker,32,Female,Seattle,WA,High,Electronics,2024-01-28
+C019,Ryan Hall,37,Male,Denver,CO,Medium,Furniture,2024-01-30
+C020,Stephanie Young,28,Female,Washington,DC,High,Electronics,2024-02-01
+C021,Jonathan Allen,44,Male,Boston,MA,High,Furniture,2024-02-03
+C022,Rachel King,31,Female,El Paso,TX,Medium,Electronics,2024-02-05
+C023,Kevin Wright,35,Male,Nashville,TN,Low,Furniture,2024-02-07
+C024,Lauren Scott,29,Female,Detroit,MI,Medium,Electronics,2024-02-09
+C025,Steven Green,40,Male,Oklahoma City,OK,High,Furniture,2024-02-11
+C026,Amber Baker,33,Female,Portland,OR,Medium,Electronics,2024-02-13
+C027,Jason Adams,38,Male,Las Vegas,NV,High,Furniture,2024-02-15
+C028,Melissa Nelson,26,Female,Louisville,KY,Low,Electronics,2024-02-17
+C029,Ryan Carter,42,Male,Milwaukee,WI,Medium,Furniture,2024-02-19
+C030,Heather Mitchell,34,Female,Albuquerque,NM,High,Electronics,2024-02-21

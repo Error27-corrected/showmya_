@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Data Visualization Dashboard - Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .card {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1rem 1.5rem;
+        }
+        .summary-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-3px);
+        }
+        .summary-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .summary-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn {
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        }
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .chart-container {
+            height: 400px;
+            margin: 20px 0;
+        }
+        .filter-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        .demo-note {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-center text-primary mb-3">📊 Interactive Data Visualization Dashboard</h1>
+                <p class="text-center text-muted mb-4">Explore sales data, customer insights, and market trends with interactive visualizations</p>
+                
+                <!-- Demo Note -->
+                <div class="demo-note">
+                    <h5>🎯 <strong>Demo Preview</strong></h5>
+                    <p class="mb-2">This is a <strong>static preview</strong> of the Interactive Data Visualization Dashboard. The full version includes:</p>
+                    <ul class="mb-0">
+                        <li>✅ <strong>Real-time filtering</strong> and data updates</li>
+                        <li>✅ <strong>Interactive charts</strong> with hover effects and zoom</li>
+                        <li>✅ <strong>Export functionality</strong> for charts and data</li>
+                        <li>✅ <strong>Multi-source data integration</strong> (CSV, Database, API)</li>
+                        <li>✅ <strong>Responsive design</strong> for all devices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="row">
+            <!-- Sidebar with Filters -->
+            <div class="col-md-3">
+                <div class="filter-sidebar">
+                    <h4>📊 Dashboard Filters</h4>
+                    
+                    <!-- Date Range Filter -->
+                    <div class="card mb-3">
+                        <div class="card-header">Date Range Filter</div>
+                        <div class="card-body">
+                            <select class="form-select" disabled>
+                                <option>Last 30 Days (Demo)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="card mb-3">
+                        <div class="card-header">Category Filter</div>
+                        <div class="card-body">
+                            <select class="form-select" disabled>
+                                <option>All Categories (Demo)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Region Filter -->
+                    <div class="card mb-3">
+                        <div class="card-header">Region Filter</div>
+                        <div class="card-body">
+                            <select class="form-select" disabled>
+                                <option>All Regions (Demo)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Income Filter -->
+                    <div class="card mb-3">
+                        <div class="card-header">Income Level Filter</div>
+                        <div class="card-body">
+                            <select class="form-select" disabled>
+                                <option>All Income Levels (Demo)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Export Controls -->
+                    <div class="card mb-3">
+                        <div class="card-header">Export Options</div>
+                        <div class="card-body">
+                            <button class="btn btn-success w-100 mb-2" disabled>📊 Export Chart (Demo)</button>
+                            <button class="btn btn-info w-100" disabled>📄 Export Data (Demo)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9">
+                <!-- Summary Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="summary-card">
+                            <div class="summary-icon">💰</div>
+                            <div class="summary-value text-success">$12,450.00</div>
+                            <div class="summary-label">Total Revenue</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="summary-card">
+                            <div class="summary-icon">📦</div>
+                            <div class="summary-value text-primary">30</div>
+                            <div class="summary-label">Total Orders</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="summary-card">
+                            <div class="summary-icon">📊</div>
+                            <div class="summary-value text-info">$415.00</div>
+                            <div class="summary-label">Avg Order Value</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="summary-card">
+                            <div class="summary-icon">👥</div>
+                            <div class="summary-value text-warning">30</div>
+                            <div class="summary-label">Unique Customers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Trend Chart -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">Sales Trend Analysis</div>
+                            <div class="card-body">
+                                <div id="salesTrendChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category and Region Charts -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Category Distribution</div>
+                            <div class="card-body">
+                                <div id="categoryPieChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Regional Performance</div>
+                            <div class="card-body">
+                                <div id="regionBarChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demographics and Income Charts -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Customer Demographics</div>
+                            <div class="card-body">
+                                <div id="demographicsChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">Income vs Sales Analysis</div>
+                            <div class="card-body">
+                                <div id="incomeSalesChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Performance -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">Product Performance</div>
+                            <div class="card-body">
+                                <div id="productChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heatmap -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">Sales Heatmap: Category vs Region</div>
+                            <div class="card-body">
+                                <div id="heatmapChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="text-center text-muted">
+                    <p><strong>Interactive Data Visualization Dashboard</strong> - Built with Python, Dash, and Plotly</p>
+                    <p>This preview shows the visual design. The full version includes interactive features and real-time data updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for the charts
+        const salesData = {
+            dates: ['2024-01-01', '2024-01-02', '2024-01-03', '2024-01-04', '2024-01-05', '2024-01-06', '2024-01-07', '2024-01-08', '2024-01-09', '2024-01-10'],
+            sales: [1200, 800, 350, 450, 600, 500, 200, 50, 800, 120]
+        };
+
+        const categoryData = {
+            labels: ['Electronics', 'Furniture'],
+            values: [6500, 5950]
+        };
+
+        const regionData = {
+            regions: ['North', 'South', 'East', 'West'],
+            sales: [4850, 3200, 2075, 2325]
+        };
+
+        const demographicsData = {
+            ageGroups: ['18-25', '26-35', '36-45', '46-55', '55+'],
+            counts: [6, 8, 7, 5, 4]
+        };
+
+        const productData = {
+            products: ['Laptop', 'Smartphone', 'Desk Chair', 'Monitor', 'Office Desk'],
+            sales: [1200, 800, 350, 450, 600]
+        };
+
+        // Create charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sales Trend Chart
+            const salesTrendData = [{
+                x: salesData.dates,
+                y: salesData.sales,
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: {color: '#1f77b4', width: 3},
+                marker: {size: 6},
+                name: 'Daily Sales'
+            }];
+
+            const salesTrendLayout = {
+                title: 'Sales Trend Over Time',
+                xaxis: {title: 'Date'},
+                yaxis: {title: 'Sales Amount ($)'},
+                hovermode: 'x unified',
+                height: 350
+            };
+
+            Plotly.newPlot('salesTrendChart', salesTrendData, salesTrendLayout);
+
+            // Category Pie Chart
+            const pieData = [{
+                labels: categoryData.labels,
+                values: categoryData.values,
+                type: 'pie',
+                hole: 0.4,
+                marker: {
+                    colors: ['#1f77b4', '#ff7f0e']
+                }
+            }];
+
+            const pieLayout = {
+                title: 'Sales Distribution by Category',
+                height: 350
+            };
+
+            Plotly.newPlot('categoryPieChart', pieData, pieLayout);
+
+            // Region Bar Chart
+            const barData = [{
+                x: regionData.sales,
+                y: regionData.regions,
+                type: 'bar',
+                orientation: 'h',
+                marker: {color: '#2ca02c'}
+            }];
+
+            const barLayout = {
+                title: 'Sales by Region',
+                xaxis: {title: 'Sales Amount ($)'},
+                yaxis: {title: 'Region'},
+                height: 350
+            };
+
+            Plotly.newPlot('regionBarChart', barData, barLayout);
+
+            // Demographics Chart
+            const demoData = [{
+                x: demographicsData.ageGroups,
+                y: demographicsData.counts,
+                type: 'bar',
+                marker: {color: '#ff7f0e'}
+            }];
+
+            const demoLayout = {
+                title: 'Customer Age Distribution',
+                xaxis: {title: 'Age Group'},
+                yaxis: {title: 'Number of Customers'},
+                height: 350
+            };
+
+            Plotly.newPlot('demographicsChart', demoData, demoLayout);
+
+            // Income vs Sales Scatter
+            const scatterData = [{
+                x: [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
+                y: [1200, 800, 350, 450, 600, 500, 200, 50, 800, 120, 300, 80, 400, 90, 250],
+                mode: 'markers',
+                type: 'scatter',
+                marker: {
+                    size: 8,
+                    color: [1200, 800, 350, 450, 600, 500, 200, 50, 800, 120, 300, 80, 400, 90, 250],
+                    colorscale: 'Viridis',
+                    showscale: true,
+                    colorbar: {title: "Sales Amount"}
+                },
+                text: ['John Smith', 'Sarah Johnson', 'Michael Brown', 'Emily Davis', 'David Wilson', 'Lisa Anderson', 'Robert Taylor', 'Jennifer Martinez', 'Christopher Garcia', 'Amanda Rodriguez', 'James Lopez', 'Jessica White', 'Daniel Lee', 'Ashley Thompson', 'Matthew Harris']
+            }];
+
+            const scatterLayout = {
+                title: 'Sales vs Income Level',
+                xaxis: {title: 'Income Level (1=Low, 2=Medium, 3=High)'},
+                yaxis: {title: 'Sales Amount ($)'},
+                height: 350
+            };
+
+            Plotly.newPlot('incomeSalesChart', scatterData, scatterLayout);
+
+            // Product Performance Chart
+            const productChartData = [{
+                x: productData.products,
+                y: productData.sales,
+                type: 'bar',
+                marker: {color: '#9467bd'}
+            }];
+
+            const productChartLayout = {
+                title: 'Top 5 Products by Sales',
+                xaxis: {title: 'Product'},
+                yaxis: {title: 'Total Sales ($)'},
+                height: 350
+            };
+
+            Plotly.newPlot('productChart', productChartData, productChartLayout);
+
+            // Heatmap
+            const heatmapData = [{
+                z: [[2400, 1800, 1200, 800], [1800, 1400, 875, 1075]],
+                x: ['North', 'South', 'East', 'West'],
+                y: ['Electronics', 'Furniture'],
+                type: 'heatmap',
+                colorscale: 'Blues'
+            }];
+
+            const heatmapLayout = {
+                title: 'Sales Heatmap: Category vs Region',
+                xaxis: {title: 'Region'},
+                yaxis: {title: 'Category'},
+                height: 350
+            };
+
+            Plotly.newPlot('heatmapChart', heatmapData, heatmapLayout);
+        });
+    </script>
+</body>
+</html>
